@@ -1,0 +1,79 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container">
+  <h2 class="page-title">{{ category.name|title }} Books</h2>
+<div class="books-grid">
+  {% for book in products %}
+    <div class="book-card">
+      <a href="{% url 'book_detail' book.id %}">
+        <img src="{{ book.image.url }}" alt="{{ book.name }}">
+        <h3>{{ book.name }}</h3>
+      </a>
+      <p class="desc">{{ book.description|truncatewords:100 }}</p>
+      <p class="price">₹{{ book.price }}</p>
+    </div>
+  {% empty %}
+    <p>No books available in this category.</p>
+  {% endfor %}
+</div>
+
+<style>
+.book-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.book-card a:hover {
+  color: #007bff;
+}
+
+h3 {
+  color: black;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 20px;
+}
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #222;
+}
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.book-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.2s;
+}
+.book-card:hover {
+  transform: translateY(-5px);
+}
+.book-card img {
+  max-width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.desc {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0.5rem 0;
+}
+.price {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #007bff;
+}
+</style>
+{% endblock %}

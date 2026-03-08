@@ -1,0 +1,104 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="book-detail-container">
+    <div class="book-detail-card">
+        <!-- Left: Image -->
+        <div class="book-image">
+            <img src="{{ book.image.url }}" alt="{{ book.name }}">
+        </div>
+        <!-- Right: Details -->
+        <div class="book-info">
+            <h2>{{ book.name }}</h2>
+            <p class="price"><strong>Price:</strong> ₹{{ book.price }}</p>
+            <p class="category"><strong>Category:</strong> {{ book.category.name }}</p>
+            <p class="description">{{ book.description }}</p>
+            <div class="book-buttons">
+                <a href="{% url 'home' %}" class="btn btn-small">Back to Home</a>
+                <a href="{% url 'add_to_cart' book.id %}" class="btn btn-small btn-primary">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.book-detail-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.book-detail-card {
+    display: flex;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.book-image {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f9f9f9;
+}
+
+.book-image img {
+    max-width: 250px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.book-info {
+    flex: 2 1 400px;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.book-info h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.book-info p {
+    font-size: 1rem;
+    color: #555;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.book-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.book-buttons .btn {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.book-buttons .btn-primary {
+    background: #000;
+    color: #fff;
+}
+
+.book-buttons .btn:hover {
+    opacity: 0.85;
+}
+
+.book-buttons .btn-primary:hover {
+    background: #333;
+}
+</style>
+{% endblock %}

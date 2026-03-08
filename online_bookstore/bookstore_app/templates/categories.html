@@ -1,0 +1,81 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container">
+  <h2 class="page-title">Available Categories</h2>
+
+  <div class="category-grid">
+    {% for category in categories %}
+      <a href="{% url 'category_books' category.id %}" class="category-card">
+      {% if category.image %}
+        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+      {% else %}
+        <div class="placeholder-icon">📚</div>
+      {% endif %}
+
+      <h3>{{ category.name }}</h3>
+      <p class="desc">
+        {{ category.description|default:"Explore amazing books in this category" }}
+      </p>
+      <p class="count">{{ category.product_set.count }} books</p>
+    </a>
+
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 20px;
+}
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #222;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.category-card {
+  display: block;
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.category-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.placeholder-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+.desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0.5rem 0;
+}
+.count {
+  font-weight: bold;
+  color: #007bff;
+}
+</style>
+
+{% endblock %}

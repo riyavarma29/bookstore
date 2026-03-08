@@ -1,0 +1,131 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<div class="order-success">
+  <div class="success-header">
+    <span class="checkmark">&#10003;</span>
+    <h2>Order Placed Successfully!</h2>
+    <p>Thank you, {{ order.user }}. Your order has been received.</p>
+  </div>
+
+  <p><strong>Order ID:</strong> #{{ order.id }}</p>
+  <p><strong>Total Amount:</strong> ₹{{ order.total }}</p>
+
+  <h3>Order Items:</h3>
+  <table class="order-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in order.items.all %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="order-buttons">
+    <a href="{% url 'home' %}" class="btn continue">Continue Shopping</a>
+    <a href="{% url 'my_orders' %}" class="btn view-orders">View My Orders</a>
+  </div>
+</div>
+
+<style>
+  .order-success {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .success-header {
+    margin-bottom: 25px;
+  }
+
+  .checkmark {
+    font-size: 40px;
+    color: #27ae60;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .order-success h2 {
+    color: #27ae60;
+    font-size: 28px;
+    margin-bottom: 5px;
+  }
+
+  .order-success p {
+    font-size: 18px;
+    color: #555;
+    margin: 5px 0;
+  }
+
+  .order-success a {
+    color: #3498db;
+    text-decoration: none;
+  }
+
+  .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+  }
+
+  .order-table th, .order-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .order-table th {
+    background: #f5f5f5;
+  }
+
+  .order-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .btn {
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .btn.continue {
+    background: #3498db;
+    color: white;
+  }
+
+  .btn.continue:hover {
+    background: #2980b9;
+  }
+
+  .btn.view-orders {
+    background: #555;
+    color: white;
+  }
+
+  .btn.view-orders:hover {
+    background: #333;
+  }
+</style>
+
+{% endblock %}

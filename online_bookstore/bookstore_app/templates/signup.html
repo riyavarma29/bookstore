@@ -1,0 +1,117 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="signup-container">
+    <div class="signup-card">
+        <h2 class="title">Create Account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+        <p class="login-text">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+</div>
+
+<style>
+/* Centering container */
+.signup-container {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+/* Card style */
+.signup-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.signup-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Title */
+.signup-card .title {
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Form fields */
+.signup-card form p {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.signup-card label {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    display: block;
+    color: #333;
+    font-weight: 500;
+}
+
+.signup-card input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    font-size: 1rem;
+    background: #f9fafb;
+    transition: border 0.3s, background 0.3s;
+}
+
+.signup-card input:focus {
+    border-color: #e91e63;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* Button */
+.btn {
+    background: linear-gradient(90deg, #e91e63, #e22060 );
+    color: white;
+    padding: 0.9rem;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg,#e91e63, #e22060);
+    transform: translateY(-2px);
+}
+
+/* Login link */
+.login-text {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.login-text a {
+    color: #e91e63; 
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}

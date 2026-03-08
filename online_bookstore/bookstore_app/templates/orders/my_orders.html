@@ -1,0 +1,164 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .orders-container {
+    max-width: 1200px;
+    margin: 40px auto;
+  }
+
+  table.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  table.orders-table th, table.orders-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  table.orders-table th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+  }
+
+  .product-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .order-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85rem;
+  }
+
+  .status-pending { background-color: #f0ad4e; }
+  .status-shipped { background-color: #5bc0de; } /* blue */
+  .status-delivered { background-color: #5cb85c; } /* green */
+  .status-cancelled { background-color: #d9534f; }
+
+  .no-orders {
+    text-align: center;
+    margin-top: 50px;
+    color: #777;
+    font-size: 1.2rem;
+  }
+    .order-actions {
+    display: flex;
+    gap: 8px;          /* space between buttons */
+    flex-wrap: nowrap;  /* prevent wrapping to next line */
+  }
+
+  .btn-view, .btn-cancel {
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: white;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .btn-view {
+    background-color: #0275d8;
+  }
+  .btn-view:hover {
+    background-color: #025aa5;
+  }
+
+  .btn-cancel {
+    background-color: #d9534f;
+  }
+  .btn-cancel:hover {
+    background-color: #c9302c;
+  }
+</style>
+
+<div class="orders-container">
+  <h2 style="text-align: center;">My Orders</h2>
+
+  {% if orders %}
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Products</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td>#{{ order.id }}</td>
+
+            <!-- Products Column -->
+            <td>
+              {% for item in order.items.all %}
+                <div style="display:flex; align-items:center; margin-bottom:5px;">
+                  <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="product-img">
+                  <span style="margin-left:8px;">{{ item.product.name }}</span>
+                </div>
+              {% endfor %}
+            </td>
+
+            <!-- Quantity Column -->
+            <td>
+              {% for item in order.items.all %}
+                <div style="margin-bottom:55px;">{{ item.quantity }}</div>
+              {% endfor %}
+            </td>
+
+            <!-- Price Column -->
+            <td>
+              {% for item in order.items.all %}
+                <div style="margin-bottom:55px;">₹{{ item.price }}</div>
+              {% endfor %}
+            </td>
+
+            <!-- Total Column -->
+            <td>₹{{ order.total }}</td>
+
+            <!-- Status Column -->
+            <td>
+               <span class="order-status 
+                {% if order.status == 'Pending' %}status-pending
+                {% elif order.status == 'Delivered' %}status-delivered
+                {% elif order.status == 'Shipped' %}status-shipped
+                {% elif order.status == 'Cancelled' %}status-cancelled{% endif %}">
+                {{ order.status }}
+              </span>
+
+            </td>
+
+            <!-- Actions Column -->
+            <td>
+          <div class="order-actions">
+            <a href="{% url 'order_detail' order.id %}" class="btn-view">View</a>
+            {% if order.status == "Pending" %}
+              <a href="{% url 'cancel_order' order.id %}" class="btn-cancel">Cancel</a>
+            {% endif %}
+          </div>
+        </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="no-orders">You have no orders yet.</div>
+  {% endif %}
+</div>
+
+{% endblock %}

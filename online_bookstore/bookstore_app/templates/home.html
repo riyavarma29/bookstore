@@ -1,0 +1,85 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome to Our Online Bookstore</h1>
+      <p>Find your favorite books across all genres</p>
+      <a href="{% url 'shop' %}" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Category Buttons -->
+   <section class="category-buttons text-center my-4">
+    <a href="{% url 'home' %}?category=1" 
+       class="category-btn {% if selected_category == 1 %}active{% endif %}">Fiction Based</a>
+
+    <a href="{% url 'home' %}?category=2" 
+       class="category-btn {% if selected_category == 2 %}active{% endif %}">Non-Fiction Based</a>
+
+    <a href="{% url 'home' %}?category=3" 
+       class="category-btn {% if selected_category == 3 %}active{% endif %}">Academic Based</a>
+</section>
+
+  <!-- Featured Books -->
+  <section class="books container my-5">
+    <h2 class="text-center mb-4" style="text-align: center;">Popular Books</h2>
+    <div class="book-grid">
+      {% for book in books %}
+        <div class="book-card">
+          <img src="{{ book.image.url }}" alt="{{ book.name }}">
+          <h3>{{ book.name }}</h3>
+          <p class="price">₹ {{ book.price }}</p>
+          <div class="btn-group">
+            <a href="{% url 'book_detail' book.id %}" class="btn">View</a>
+          </div>
+        </div>
+      {% empty %}
+        <p style="text-align: center;">No books found in this category.</p>
+      {% endfor %}
+    </div>
+  </section>
+<style>
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 40px;
+}
+.category-btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    text-decoration: none;
+    border: 2px solid black;
+    border-radius: 30px;
+    background: transparent;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Normal hover */
+.category-btn:hover {
+    background: black;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Active state (just thicker border, no background) */
+.category-btn.active {
+    border: 3px solid black;
+    color: black;
+    background: transparent;
+}
+
+/* Active + Hover should ALSO get black background */
+.category-btn.active:hover {
+    background: black;
+    color: white;
+}
+
+</style>
+{% endblock %}

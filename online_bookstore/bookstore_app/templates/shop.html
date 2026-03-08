@@ -1,0 +1,43 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+
+<section class="search-filter">
+  <form method="get" action="{% url 'shop' %}" class="search-form">
+    <input type="text" name="q" placeholder="Search for books..." value="{{ request.GET.q }}">
+    
+    <select name="category">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>
+          {{ cat.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <input type="number" name="min_price" placeholder="Min Price" value="{{ request.GET.min_price }}">
+    <input type="number" name="max_price" placeholder="Max Price" value="{{ request.GET.max_price }}">
+
+    <button type="submit" class="btn">Apply</button>
+  </form>
+</section>
+
+<section class="books container my-5">
+  <h2 class="text-center mb-4" style="text-align: center;">Available Books</h2>
+  <div class="book-grid">
+    {% for book in books %}
+      <div class="book-card">
+        <img src="{{ book.image.url }}" alt="{{ book.name }}">
+        <h3>{{ book.name }}</h3>
+        <p class="price">₹ {{ book.price }}</p>
+        <div class="btn-group">
+          <a href="{% url 'book_detail' book.id %}" class="btn">View</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>No books found matching your filters.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

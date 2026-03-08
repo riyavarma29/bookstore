@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Online Bookstore</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <!-- Left: Logo -->
+    <div class="logo">📚 Book<span>Store</span></div>
+
+    <!-- Center: Main Nav -->
+    <ul class="nav-links center-nav">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'shop' %}">Shop</a></li>
+      <li><a href="{% url 'categories' %}">Categories</a></li>
+    </ul>
+
+    <!-- Right: Cart and Auth Links -->
+    <ul class="nav-links auth-links">
+    <li>
+    <a href="{% url 'cart' %}" class="cart-link">
+      <i class="fas fa-shopping-cart"></i>
+     {% if cart_count > 0 %}
+      <span class="cart-count">{{ cart_count }}</span>
+    {% endif %}
+    </a>
+    </li>
+
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      {% else %}
+        <li><a href="{% url 'signup' %}" class="signup">Signup</a></li>
+        <li><a href="{% url 'login' %}" class="login">Login</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+   <!-- Footer -->
+  <footer>
+    <p>© 2025 Online Bookstore | All Rights Reserved</p>
+    <p>Made by Riya Varma</p>
+  </footer>
+</body>
+</html>
